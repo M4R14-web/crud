@@ -19,7 +19,19 @@
     <?php
 
     // INICIAR A CODIFICAÇÃO A PARTIR DAQUI
-
+    // capiturar o id 
+    $id = $_GET ["id"];
+    //construir o comando sql
+    $sql = $conexao->prepare("DELETE FROM  tarefa WHERE id = ?");
+    $sql->bind_param("i", $id);
+    //executar o comando sql
+    if ($sql->execute())
+        {
+            echo"<h1>Tarefa removida more!</h1>";
+        }
+        else{
+            echo"<h1>errou bi...</h1>";
+        }
     ?>
 
     <!-- --- 5. NAVEGAÇÃO --- -->
